@@ -1,0 +1,78 @@
+PERN satck
+
+------------------backend----------
+
+install package ->npm i express dotenv cors helmet morgan @neondatabase/serverless @arcjet/node
+
+running server->npm run dev for backend file running->npm run dev shoetcut for running server
+
+realtime update for ANY changes in backend file-> nodemon
+install nodemon -> npm i nodemon --save-dev
+
+1.npm run dev -> nodemon server.js run and show what you have change
+
+
+2.database ->i will used neon data (postgress)
+postgresql://[user]:[password]@[neon_hostname]/[dbname]?sslmode=verify-full
+PGUSER='neondb_owner'
+PGPASSWORD='npg_uAZBXCSeQt56'
+PGHOST='ep-dark-paper-aelth1oy-pooler.c-2.us-east-2.aws.neon.tech'
+PGDATABASE='neondb'
+
+
+
+
+//DataBase Setup ->
+
+// Initialize DB
+async function initDB() {
+  try {
+    await sql`
+      CREATE TABLE IF NOT EXISTS products (
+        id SERIAL PRIMARY KEY,
+        name VARCHAR(255) NOT NULL,
+        image VARCHAR(255) NOT NULL,
+        price DECIMAL(10,2) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `;
+    console.log("✅ Database connected successfully");
+  } catch (error) {
+    console.error("❌ Error in initDB:", error);
+  }
+}
+
+// Start server after DB init
+initDB().then(() => {
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running at http://localhost:${PORT}`);
+  });
+});
+
+
+3.arcjet->Painless security for developers
+Bot detection. Rate limiting. Email validation. Attack protection. Data redaction. A developer-first approach to security.
+
+*lib folder ke ander ->lib ke ander arcjet.js
+
+# NODE_ENV is not set automatically, so tell Arcjet we're in dev
+# You can leave this unset in prod
+ARCJET_ENV=development
+# Get your site key from https://app.arcjet.com
+ARCJET_KEY=ajkey_yourkey
+
+
+
+----------frontent------------
+cd frontent
+-npm create vite@latest .
+-react -javacsript
+-npm run dev
+-setup tailwind css
+-tailwind css version 4
+
+npm install -D tailwindcss@3 postcss autoprefixer
+>> npx tailwindcss init -p<<--paste it
+
+
+next day start frontent 

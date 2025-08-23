@@ -1,0 +1,11 @@
+import { neon } from "@neondatabase/serverless";
+import dotenv from "dotenv"
+dotenv.config();
+
+const{PGHOST,PGDATABASE,PGUSER,PGPASSWORD}=process.env;
+//create SQL connection using neno our env variables
+export const sql=neon(
+    `postgresql://${PGUSER}:${PGPASSWORD}@${PGHOST}/${PGDATABASE}?sslmode=require`
+)
+//this sql function we export is used as a tagged  "template literal"  which allow us to write SQL queries in a more readable and efficient way
+
